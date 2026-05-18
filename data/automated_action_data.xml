@@ -1,0 +1,43 @@
+<odoo>
+  <!-- Touch 1 — 1 heure après abandon -->
+  <record id="action_cart_recovery_t1" model="base.automation">
+    <field name="name">Cart Recovery — Touch 1 (1h)</field>
+    <field name="model_id" ref="sale.model_sale_order"/>
+    <field name="trigger">on_time</field>
+    <field name="trg_date_id" ref="sale.field_sale_order__write_date"/>
+    <field name="trg_date_range">1</field>
+    <field name="trg_date_range_type">hour</field>
+    <field name="filter_domain">
+      [('is_abandoned_cart','=',True),
+       ('recovery_email_sent','=',0),
+       ('partner_id.opt_out','=',False)]
+    </field>
+    <field name="action_server_id" ref="action_server_send_t1"/>
+  </record>
+
+  <!-- Touch 2 — 24 heures -->
+  <record id="action_cart_recovery_t2" model="base.automation">
+    <field name="name">Cart Recovery — Touch 2 (24h)</field>
+    <field name="trg_date_range">24</field>
+    <field name="trg_date_range_type">hour</field>
+    <field name="filter_domain">
+      [('is_abandoned_cart','=',True),
+       ('recovery_email_sent','=',1),
+       ('partner_id.opt_out','=',False)]
+    </field>
+    <field name="action_server_id" ref="action_server_send_t2"/>
+  </record>
+
+  <!-- Touch 3 — 72 heures -->
+  <record id="action_cart_recovery_t3" model="base.automation">
+    <field name="name">Cart Recovery — Touch 3 (72h)</field>
+    <field name="trg_date_range">72</field>
+    <field name="trg_date_range_type">hour</field>
+    <field name="filter_domain">
+      [('is_abandoned_cart','=',True),
+       ('recovery_email_sent','=',2),
+       ('partner_id.opt_out','=',False)]
+    </field>
+    <field name="action_server_id" ref="action_server_send_t3"/>
+  </record>
+</odoo>

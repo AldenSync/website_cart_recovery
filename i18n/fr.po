@@ -1,0 +1,28 @@
+# Translation of website_cart_recovery to French
+# Copyright (C) 2026 Votre Agence
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 19.0\n"
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Panier abandonné"
+msgstr "Panier abandonné"
+
+msgid "Relances envoyées"
+msgstr "Relances envoyées"
+
+msgid "Dernier email de relance"
+msgstr "Dernier email de relance"
+
+msgid "Récupéré via relance"
+msgstr "Récupéré via relance"
+
+msgid "Activer la récupération de paniers"
+msgstr "Activer la récupération de paniers"
+
+msgid "Délai avant détection abandon (minutes)"
+msgstr "Délai avant détection abandon (minutes)"
+
+msgid "Code promo Touch 3 (optionnel)"
+msgstr "Code promo Touch 3 (optionnel)"

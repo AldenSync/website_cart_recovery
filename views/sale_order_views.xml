@@ -1,0 +1,41 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Ajout colonnes dans la liste des devis/commandes -->
+    <record id="view_cart_recovery_order_tree" model="ir.ui.view">
+        <field name="name">sale.order.cart.recovery.tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="is_abandoned_cart" optional="show"
+                       string="Abandonné" widget="boolean"/>
+                <field name="recovery_email_sent" optional="show"
+                       string="Relances"/>
+                <field name="last_recovery_sent" optional="show"
+                       string="Dernier email"/>
+                <field name="recovery_converted" optional="show"
+                       string="Récupéré"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Ajout onglet dans la vue formulaire commande -->
+    <record id="view_cart_recovery_order_form" model="ir.ui.view">
+        <field name="name">sale.order.cart.recovery.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Récupération panier" name="cart_recovery">
+                    <group>
+                        <field name="is_abandoned_cart" readonly="1"/>
+                        <field name="recovery_email_sent" readonly="1"/>
+                        <field name="last_recovery_sent" readonly="1"/>
+                        <field name="recovery_converted" readonly="1"/>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>

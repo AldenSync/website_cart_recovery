@@ -1,0 +1,27 @@
+<odoo>
+  <record id="mail_template_cart_recovery_t1" model="mail.template">
+    <field name="name">Cart Recovery — Touch 1</field>
+    <field name="model_id" ref="sale.model_sale_order"/>
+    <field name="subject">
+      Vous avez oublié quelque chose, {{ object.partner_id.name }} 👀
+    </field>
+    <field name="body_html" type="html">
+      <div>
+        <p>Bonjour {{ object.partner_id.name }},</p>
+        <p>Votre panier vous attend :</p>
+        <ul>
+          {% for line in object.order_line %}
+          <li>{{ line.product_id.name }} × {{ line.product_uom_qty|int }}
+              — {{ line.price_subtotal }} €</li>
+          {% endfor %}
+        </ul>
+        <p><strong>Total : {{ object.amount_total }} €</strong></p>
+        <a href="{{ object.get_portal_url() }}">
+          Reprendre mon panier →
+        </a>
+      </div>
+    </field>
+    <field name="email_to">{{ object.partner_id.email }}</field>
+    <field name="lang">{{ object.partner_id.lang }}</field>
+  </record>
+</odoo>
